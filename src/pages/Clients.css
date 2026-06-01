@@ -1,0 +1,38 @@
+/* Clients page */
+.industry-filter { display: flex; flex-wrap: wrap; gap: 10px; }
+.filter-btn {
+  padding: 8px 20px; border-radius: 100px; border: 2px solid var(--gray-200);
+  background: #fff; font-size: 14px; font-weight: 500; color: var(--gray-600);
+  cursor: pointer; transition: all .2s;
+}
+.filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+.filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.cases-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; }
+
+.case-card__header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.case-icon {
+  width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+  background: var(--blue-light); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+}
+.case-company { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.case-time { margin-left: auto; text-align: right; flex-shrink: 0; }
+.case-time span { display: block; font-size: 11px; color: var(--gray-400); margin-bottom: 2px; }
+.case-time strong { font-size: 14px; color: var(--blue); }
+
+.case-block { margin-bottom: 14px; }
+.case-block__label {
+  display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--gray-400); margin-bottom: 4px;
+}
+.case-block p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+.case-results { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.case-result-item {
+  padding: 6px 14px; border-radius: 8px;
+  background: var(--blue-light); color: var(--blue);
+  font-size: 13px; font-weight: 600;
+}
+
+@media (max-width: 768px) { .cases-grid { grid-template-columns: 1fr; } }
