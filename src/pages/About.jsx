@@ -40,7 +40,7 @@ export default function About() {
       <section className="page-hero">
         <div className="container page-hero__inner">
           <span className="section-label">О компании</span>
-          <h1 className="page-hero__title">18 лет делаем бизнес<br/>управляемым и прозрачным</h1>
+          <h1 className="page-hero__title">«Первая Форма»  больше 18 лет помогает клиентам строить цифровые процессы.</h1>
           <p className="page-hero__sub">
             Мы создаём технологии, которые помогают руководителям принимать решения быстрее,
             а командам — работать слаженнее. Без хаоса, без потерянных задач.
@@ -103,24 +103,7 @@ export default function About() {
       </section>
 
       {/* TEAM */}
-      <section className="section">
-        <div className="container">
-          <div className="text-center fade-in">
-            <span className="section-label">Команда</span>
-            <h2 className="section-title">Люди, которые создают продукт</h2>
-          </div>
-          <div className="grid-4" style={{marginTop:48}}>
-            {team.map((m, i) => (
-              <div key={m.name} className="team-card card fade-in" style={{transitionDelay:`${i*0.1}s`}}>
-                <div className="team-avatar">{m.name.split(' ').map(n=>n[0]).join('')}</div>
-                <h3 className="team-name">{m.name}</h3>
-                <span className="badge badge-blue" style={{marginBottom:12}}>{m.role}</span>
-                <p className="team-desc">{m.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+   
 
       {/* ACHIEVEMENTS */}
       <section className="section achievements-section">

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, CheckCircle2, Zap, Shield, BarChart3,
-  Users, Globe, Award, Star
+  Users, Globe, Award, Star, BriefcaseBusiness, FileCheck2, Bot, Gauge
 } from 'lucide-react';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 import './Home.css';
@@ -34,7 +34,7 @@ function Counter({ end, suffix = '' }) {
 
 const features = [
   { icon: <Zap size={28}/>, title: 'Быстрый старт', desc: 'Запуск системы за 2 дня — без долгого внедрения и привлечения разработчиков.' },
-  { icon: <Shield size={28}/>, title: 'Безопасность данных', desc: 'Хранение данных на серверах в России. Соответствие требованиям 152-ФЗ и ГОСТ.' },
+  { icon: <Shield size={28}/>, title: 'Безопасность данных', desc: 'Хранение данных на серверах в России.' },
   { icon: <BarChart3 size={28}/>, title: 'Аналитика в реальном времени', desc: 'Дашборды и отчёты без SQL-запросов. Контроль KPI на одном экране.' },
   { icon: <Users size={28}/>, title: 'Совместная работа', desc: 'Единое пространство для постановки задач, согласований и коммуникации.' },
   { icon: <Globe size={28}/>, title: 'Интеграции', desc: 'Коннекторы к 1С, SAP, Битрикс24, MS Teams, Telegram-боту и REST API.' },
@@ -56,6 +56,13 @@ const testimonials = [
 
 const partners = ['Ростелеком', 'Сбербанк', 'Газпром', 'РЖД', 'X5 Group', 'Лукойл', 'ВТБ', 'Магнит'];
 
+const outcomes = [
+  { icon: <BriefcaseBusiness size={26}/>, title: 'Единое рабочее пространство' },
+  { icon: <FileCheck2 size={26}/>, title: 'Документы и процессы под контролем' },
+  { icon: <Bot size={26}/>, title: 'Автоматизация с помощью ИИ-агента' },
+  { icon: <Gauge size={26}/>, title: 'Оперативное принятие решений' },
+];
+
 export default function Home() {
   useScrollAnimation();
   return (
@@ -67,21 +74,21 @@ export default function Home() {
         </div>
         <div className="container hero__inner">
           <div className="hero__content">
+            <img src={`${process.env.PUBLIC_URL}/logo2/1f_icon_color.png`} alt="" className="hero__logo-mark" />
             <span className="badge badge-blue hero__badge">
               <CheckCircle2 size={14}/> Включена в реестр отечественного ПО
             </span>
             <h1 className="hero__title">
-              Управляйте бизнес-процессами<br/>
-              <span className="hero__title-accent">без хаоса и лишних инструментов</span>
+              Low-code платформа «Первая Форма» <br/>
+              <span className="hero__title-accent"> для автоматизации бизнес-процессов </span>
             </h1>
             <p className="hero__sub">
-              Первая Форма — российская low-code платформа для автоматизации задач,
-              согласований и бизнес-процессов. Объединяет команды, данные и процессы в одном окне.
+«Первая Форма» — набор инструментов для автоматизации документооборота, управления проектами, CRM, В2В2С-решений и корпоративных коммуникаций
             </p>
             <ul className="hero__bullets">
-              <li><CheckCircle2 size={16}/> Запуск за 2 дня, без программистов</li>
-              <li><CheckCircle2 size={16}/> Интеграция с 1С, SAP, ERP-системами</li>
-              <li><CheckCircle2 size={16}/> Хранение данных в России · 152-ФЗ</li>
+              <li><CheckCircle2 size={16}/> Гибкий конструктор интерфейсов  </li>
+              <li><CheckCircle2 size={16}/> Аналитика и отчёты</li>
+              <li><CheckCircle2 size={16}/>   ИИ-агенты для рутинных задач</li>
             </ul>
             <div className="hero__cta">
               <Link to="/contact" className="btn btn-orange">
@@ -128,6 +135,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── OUTCOMES ── */}
+      <section className="section outcomes-section">
+        <div className="container">
+          <div className="outcomes-grid">
+            {outcomes.map((item, i) => (
+              <div key={item.title} className="outcome-item fade-in" style={{transitionDelay:`${i*0.08}s`}}>
+                <span className="outcome-item__icon">{item.icon}</span>
+                <h3 className="outcome-item__title">{item.title}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── STATS ── */}
       <section className="section stats-section">
         <div className="container">
@@ -148,7 +169,7 @@ export default function Home() {
           <div className="text-center fade-in">
             <span className="section-label">Почему мы</span>
             <h2 className="section-title">Всё необходимое — в одной платформе</h2>
-            <p className="section-sub">Замените разрозненные инструменты единым решением, которое растёт вместе с компанией.</p>
+         
           </div>
           <div className="grid-3" style={{marginTop:48}}>
             {features.map((f, i) => (
@@ -162,47 +183,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS ── */}
-      <section className="section">
-        <div className="container">
-          <div className="text-center fade-in">
-            <span className="section-label">Отзывы</span>
-            <h2 className="section-title">Нам доверяют лидеры рынка</h2>
-          </div>
-          <div className="grid-3" style={{marginTop:48}}>
-            {testimonials.map((t, i) => (
-              <div key={t.name} className="testimonial-card card fade-in" style={{transitionDelay:`${i*0.12}s`}}>
-                <div className="testimonial-stars">
-                  {[...Array(5)].map((_, j) => <Star key={j} size={16} fill="var(--orange)" color="var(--orange)"/>)}
-                </div>
-                <p className="testimonial-text">«{t.text}»</p>
-                <div className="testimonial-author">
-                  <div className="testimonial-avatar">{t.name[0]}{t.name.split(' ')[1][0]}</div>
-                  <div>
-                    <div className="testimonial-name">{t.name}</div>
-                    <div className="testimonial-role">{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ── PARTNERS ── */}
-      <section className="section section-alt partners-section">
-        <div className="container">
-          <div className="text-center fade-in" style={{marginBottom:40}}>
-            <span className="section-label">Партнёры и клиенты</span>
-            <h2 className="section-title">Среди наших клиентов</h2>
-          </div>
-          <div className="partners-track fade-in">
-            {[...partners, ...partners].map((p, i) => (
-              <div key={i} className="partner-logo">{p}</div>
-            ))}
-          </div>
-        </div>
-      </section>
+
+
 
       {/* ── CTA BANNER ── */}
       <section className="section cta-banner">

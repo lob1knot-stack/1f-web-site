@@ -1,102 +1,75 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CheckCircle2, X, Workflow, FileText, BarChart3,
-  Smartphone, Puzzle, Bell, ArrowRight
+  CheckCircle2, ArrowRight, Settings2, Cpu, MonitorSmartphone,
+  Bot, Users, BadgeCheck, HandCoins
 } from 'lucide-react';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 import './Product.css';
 
 const features = [
   {
-    icon: <Workflow size={32}/>,
-    title: 'BPM-процессы',
-    desc: 'Визуальный конструктор бизнес-процессов. Создавайте маршруты согласований, автоматические уведомления и триггеры без написания кода.',
-    points: ['Drag-and-drop дизайнер процессов', 'Условные ветвления и параллельные маршруты', 'Версионирование и история изменений', 'Готовые шаблоны для типовых процессов'],
+    icon: <Settings2 size={32}/>,
+    title: 'Административная панель с конструктором процессов',
+    desc: 'Настраивайте маршруты, формы, роли и правила работы без долгой разработки.',
+    points: ['Конструктор процессов', 'Настройка прав и ролей', 'Формы и справочники', 'Контроль изменений'],
   },
   {
-    icon: <FileText size={32}/>,
-    title: 'Управление документами',
-    desc: 'Централизованное хранилище документов с полным циклом согласования, электронной подписью и контролем версий.',
-    points: ['Многоуровневые маршруты согласования', 'Интеграция с КЭП и ЭЦП', 'Полнотекстовый поиск по архиву', 'Шаблоны договоров и приказов'],
+    icon: <Cpu size={32}/>,
+    title: 'Ядро системы',
+    desc: 'Исполняет заложенную логику, связывает процессы, данные и интеграции в единую управляемую систему.',
+    points: ['Исполнение бизнес-правил', 'Маршрутизация задач', 'Интеграции с внешними системами', 'Надёжная обработка данных'],
   },
   {
-    icon: <BarChart3 size={32}/>,
-    title: 'Аналитика и отчёты',
-    desc: 'Готовые дашборды для руководителей. Контролируйте KPI, загрузку команды и сроки выполнения в реальном времени.',
-    points: ['Настраиваемые дашборды', 'Экспорт в Excel / PDF', 'Прогнозная аналитика на основе ИИ', 'Уведомления при отклонении от нормы'],
+    icon: <MonitorSmartphone size={32}/>,
+    title: 'Пользовательский интерфейс',
+    desc: 'Рабочее место сотрудников для задач, документов, коммуникаций и принятия решений.',
+    points: ['Единое окно для работы', 'Быстрый доступ к задачам', 'Документы и статусы под рукой', 'Адаптация под роли сотрудников'],
   },
   {
-    icon: <Smartphone size={32}/>,
-    title: 'Мобильное приложение',
-    desc: 'Полный функционал платформы в кармане. Согласуйте документы, ставьте задачи и получайте уведомления с любого устройства.',
-    points: ['iOS и Android', 'Push-уведомления в реальном времени', 'Работа в офлайн-режиме', 'Биометрическая аутентификация'],
-  },
-  {
-    icon: <Puzzle size={32}/>,
-    title: 'Интеграции',
-    desc: 'Готовые коннекторы к популярным системам. Подключайтесь к 1С, SAP, CRM и любому внешнему сервису через REST API.',
-    points: ['1С:Предприятие (все конфигурации)', 'SAP ERP и SAP HR', 'Bitrix24, amoCRM', 'Telegram-бот для уведомлений'],
-  },
-  {
-    icon: <Bell size={32}/>,
-    title: 'Уведомления и коммуникации',
-    desc: 'Система умных уведомлений держит всю команду в курсе без информационного шума и лишних совещаний.',
-    points: ['Email, SMS, Telegram, Push', 'Встроенный чат по задачам', 'Упоминания @коллег', 'Дайджест за день / неделю'],
+    icon: <Bot size={32}/>,
+    title: 'ИИ-агенты для экономии на рутинных действиях',
+    desc: 'Автоматизируют повторяющиеся операции, помогают обрабатывать документы и ускоряют повседневные сценарии.',
+    points: ['Снижение ручной работы', 'Помощь в обработке данных', 'Автоматические подсказки', 'Быстрая подготовка типовых действий'],
   },
 ];
 
-const plans = [
+const productSections = [
   {
-    name: 'Старт',
-    price: '1 990',
-    period: '/мес · до 25 пользователей',
-    badge: null,
-    features: [
-      'Управление задачами',
-      'До 5 бизнес-процессов',
-      'Мобильное приложение',
-      'Хранилище 10 ГБ',
-      'Email-поддержка',
-      { text: 'BPM-конструктор', disabled: true },
-      { text: 'ИИ-ассистент', disabled: true },
-      { text: 'Интеграции', disabled: true },
+    label: 'Клиенты',
+    title: 'CRM',
+    desc: 'Управляйте контрагентами, сделками, мероприятиями, ресурсами менеджеров, аналитикой и клиентским сервисом в одном решении',
+    points: [
+      'Управление маркетинговыми активностями',
+      'Управление контрагентами и сделками',
+      'Омниканальные коммуникации',
+      'Договоры и финансовые процессы',
     ],
-    cta: 'Попробовать бесплатно',
+    icon: <Users size={28}/>,
   },
   {
-    name: 'Бизнес',
-    price: '5 900',
-    period: '/мес · до 100 пользователей',
-    badge: 'Популярный',
-    features: [
-      'Все функции тарифа Старт',
-      'BPM-конструктор (без ограничений)',
-      'Документооборот с ЭЦП',
-      'Аналитика и дашборды',
-      'Хранилище 100 ГБ',
-      'Готовые интеграции (1С, CRM)',
-      'Поддержка 8×5 · время ответа 4 ч',
-      { text: 'ИИ-ассистент', disabled: true },
+    label: 'Команда',
+    title: 'HRM-система',
+    desc: 'Единая система для управления сотрудниками, кадровыми документами, отпусками, командировками, подбором персонала и согласованием HR-процессов.',
+    points: [
+      'Единое информационное пространство для сотрудников',
+      'Внутрикорпоративные коммуникации',
+      'Обучение сотрудников',
+      'КЭДО и подписание ЭП',
     ],
-    cta: 'Начать с Бизнес',
+    icon: <BadgeCheck size={28}/>,
   },
   {
-    name: 'Корпоративный',
-    price: 'По запросу',
-    period: '· от 100 пользователей',
-    badge: null,
-    features: [
-      'Все функции тарифа Бизнес',
-      'ИИ-ассистент и прогнозная аналитика',
-      'Неограниченное хранилище',
-      'SLA 99,9% · поддержка 24/7',
-      'Выделенный менеджер',
-      'Кастомные интеграции',
-      'On-premise / частное облако',
-      'Обучение и сертификация',
+    label: 'Поставщики',
+    title: 'SRM-система',
+    desc: 'Инструмент для централизованного управления поставщиками, закупками и договорными отношениями.',
+    points: [
+      'Сбор и систематизация потребностей',
+      'Автоматизация работы с поставщиками',
+      'Личный кабинет поставщика',
+      'Ведение документооборота',
     ],
-    cta: 'Обсудить условия',
+    icon: <HandCoins size={28}/>,
   },
 ];
 
@@ -114,9 +87,10 @@ export default function Product() {
             Комплексное решение для автоматизации задач и бизнес-процессов — от малого бизнеса
             до крупных корпораций. Всё в одном окне.
           </p>
+          <img src={`${process.env.PUBLIC_URL}/logo2/1f_icon_color.png`} alt="" className="page-hero__logo" />
           <div style={{display:'flex',gap:16,marginTop:32,flexWrap:'wrap'}}>
             <Link to="/contact" className="btn btn-orange">Запросить демо <ArrowRight size={18}/></Link>
-            <a href="#pricing" className="btn" style={{background:'rgba(255,255,255,.12)',color:'#fff',border:'2px solid rgba(255,255,255,.3)'}}>Тарифы</a>
+            <a href="#solutions" className="btn" style={{background:'rgba(255,255,255,.12)',color:'#fff',border:'2px solid rgba(255,255,255,.3)'}}>Решения</a>
           </div>
         </div>
       </section>
@@ -126,7 +100,7 @@ export default function Product() {
         <div className="container">
           <div className="text-center fade-in">
             <span className="section-label">Функционал</span>
-            <h2 className="section-title">Шесть ключевых модулей</h2>
+            <h2 className="section-title">Состав продукта</h2>
             <p className="section-sub">Каждый модуль работает самостоятельно или как часть единой экосистемы.</p>
           </div>
           <div className="features-tabs" style={{marginTop:56}}>
@@ -156,8 +130,33 @@ export default function Product() {
         </div>
       </section>
 
+      {/* BUSINESS SECTIONS */}
+      <section className="section section-alt" id="solutions">
+        <div className="container">
+          <div className="text-center fade-in">
+            <span className="section-label">Решения</span>
+            <h2 className="section-title">Разделы для ключевых процессов</h2>
+          </div>
+          <div className="product-sections">
+            {productSections.map((section, i) => (
+              <article key={section.title} className="product-section-row fade-in" style={{transitionDelay:`${i*0.08}s`}}>
+                <div className="product-section-row__label">{section.label}</div>
+                <div className="product-section-row__title">
+                  <span className="product-section-row__icon">{section.icon}</span>
+                  <h3>{section.title}</h3>
+                </div>
+                <p className="product-section-row__desc">{section.desc}</p>
+                <ol className="product-section-row__points">
+                  {section.points.map(point => <li key={point}>{point}</li>)}
+                </ol>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* MOCKUP SHOWCASE */}
-      <section className="section section-alt">
+      <section className="section">
         <div className="container">
           <div className="product-showcase">
             <div className="fade-in-left">
@@ -197,43 +196,6 @@ export default function Product() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section className="section" id="pricing">
-        <div className="container">
-          <div className="text-center fade-in">
-            <span className="section-label">Тарифы</span>
-            <h2 className="section-title">Прозрачные цены без скрытых платежей</h2>
-            <p className="section-sub">Выберите тариф или запросите индивидуальное предложение для вашего бизнеса.</p>
-          </div>
-          <div className="pricing-grid" style={{marginTop:56}}>
-            {plans.map((plan,i)=>(
-              <div key={plan.name} className={`pricing-card fade-in${plan.badge?' pricing-card--featured':''}`} style={{transitionDelay:`${i*0.12}s`}}>
-                {plan.badge && <span className="pricing-badge">{plan.badge}</span>}
-                <div className="pricing-name">{plan.name}</div>
-                <div className="pricing-price">
-                  {plan.price !== 'По запросу' ? <><span className="pricing-amount">{plan.price}</span> ₽</> : <span className="pricing-amount" style={{fontSize:28}}>По запросу</span>}
-                </div>
-                <div className="pricing-period">{plan.period}</div>
-                <ul className="pricing-features">
-                  {plan.features.map((f,j)=>{
-                    const isObj = typeof f === 'object';
-                    return (
-                      <li key={j} className={isObj && f.disabled ? 'disabled' : ''}>
-                        {isObj && f.disabled ? <X size={15}/> : <CheckCircle2 size={15}/>}
-                        {isObj ? f.text : f}
-                      </li>
-                    );
-                  })}
-                </ul>
-                <Link to="/contact" className={`btn${plan.badge?' btn-orange':' btn-outline'}`} style={{width:'100%',justifyContent:'center'}}>
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
           </div>
         </div>
       </section>

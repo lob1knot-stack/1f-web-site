@@ -8,7 +8,6 @@ const links = [
   { to: '/about', label: 'О компании' },
   { to: '/product', label: 'Продукт' },
   { to: '/clients', label: 'Клиенты' },
-  { to: '/blog', label: 'Блог' },
   { to: '/contact', label: 'Контакты' },
 ];
 
@@ -30,8 +29,11 @@ export default function Navbar() {
       <div className="container navbar__inner">
         {/* Logo */}
         <Link to="/" className="navbar__logo">
-          <span className="navbar__logo-icon">1Ф</span>
-          <span className="navbar__logo-text">Первая<strong>Форма</strong></span>
+          <img
+            src={`${process.env.PUBLIC_URL}/logo2/1f_logo_color_black.png`}
+            alt="Первая Форма"
+            className="navbar__logo-img"
+          />
         </Link>
 
         {/* Desktop nav */}
@@ -44,7 +46,7 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          <a href="tel:+74951234567" className="navbar__phone">+7 (495) 123-45-67</a>
+          <a href="tel:+74951234567" className="navbar__phone">44 640 11 11</a>
           <Link to="/contact" className="btn btn-primary btn--sm">Демонстрация</Link>
         </div>
 

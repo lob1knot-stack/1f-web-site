@@ -96,59 +96,20 @@ export default function Contact() {
           <div className="contact-sidebar fade-in-right">
             <div className="contact-info-card card">
               <h3 className="contact-info-title">Время работы</h3>
-              <div className="contact-info-item"><Clock size={18}/><div><strong>Пн–Пт:</strong> 9:00 – 19:00 МСК<br/><strong>Сб–Вс:</strong> техподдержка 24/7</div></div>
-              <div className="contact-info-item"><Phone size={18}/><div><a href="tel:88001234567">8 800 123-45-67</a><br/><span style={{fontSize:12,color:'var(--gray-400)'}}>Бесплатно по России</span></div></div>
-              <div className="contact-info-item"><Mail size={18}/><div><a href="mailto:info@1forma.ru">info@1forma.ru</a></div></div>
+              <div className="contact-info-item"><Clock size={18}/><div><strong>Пн–Пт:</strong> 9:00 – 19:00 <br/><strong>Сб–Вс:</strong> техподдержка 24/7</div></div>
+              <div className="contact-info-item"><Phone size={18}/><div><a href="tel:88001234567">44 640 11 11</a><br/><span style={{fontSize:12,color:'var(--gray-400)'}}>Бесплатно по России</span></div></div>
+          
             </div>
 
-            {offices.map(o => (
-              <div key={o.city} className="office-card card">
-                <h4 className="office-city"><MapPin size={16}/> {o.city}</h4>
-                <p className="office-addr">{o.addr}</p>
-                <a href={`tel:${o.phone}`} className="office-phone">{o.phone}</a>
-                <a href={`mailto:${o.email}`} className="office-email">{o.email}</a>
-              </div>
-            ))}
 
             {/* Fake map */}
-            <div className="fake-map card">
-              <div className="fake-map__inner">
-                <div className="map-grid">
-                  {[...Array(12)].map((_,i)=><div key={i} className="map-cell"/>)}
-                </div>
-                <div className="map-pin"><MapPin size={28} color="var(--orange)"/><span>Офис в Москве</span></div>
-              </div>
-            </div>
+         
           </div>
         </div>
       </section>
 
       {/* REQUISITES */}
-      <section className="section section-alt">
-        <div className="container">
-          <div className="text-center fade-in" style={{marginBottom:32}}>
-            <span className="section-label">Реквизиты</span>
-            <h2 className="section-title" style={{fontSize:26}}>Юридическая информация</h2>
-          </div>
-          <div className="requisites-grid fade-in">
-            {[
-              ['Полное наименование','ООО «Первая Форма»'],
-              ['ИНН','7704123456'],
-              ['КПП','770401001'],
-              ['ОГРН','1077746123456'],
-              ['Юридический адрес','125009, г. Москва, ул. Льва Толстого, д. 16'],
-              ['Р/с','40702810938000012345'],
-              ['Банк','ПАО Сбербанк г. Москва'],
-              ['БИК','044525225'],
-            ].map(([k,v])=>(
-              <div key={k} className="requisite-item">
-                <span className="requisite-key">{k}</span>
-                <span className="requisite-val">{v}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+ 
     </>
   );
 }

@@ -19,6 +19,7 @@
   gap: 64px; align-items: center; position: relative; z-index: 1;
 }
 .hero__badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+.hero__logo-mark { width: 72px; height: 72px; object-fit: contain; margin-bottom: 20px; }
 .hero__title { font-size: clamp(28px,4vw,52px); font-weight: 900; line-height: 1.15; color: #fff; margin-bottom: 20px; }
 .hero__title-accent { color: #26D496; }
 .hero__sub { font-size: 18px; color: rgba(255,255,255,.82); line-height: 1.75; margin-bottom: 28px; }
@@ -70,6 +71,21 @@
 .mockup__progress-fill.red { background: #ef4444; }
 
 /* ── STATS ── */
+.outcomes-section { padding: 64px 0; border-bottom: 1px solid var(--gray-200); }
+.outcomes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.outcome-item {
+  min-height: 148px; padding: 26px 22px; border-radius: 12px;
+  background: #fff; border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.outcome-item__icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--orange-light); color: var(--orange);
+}
+.outcome-item__title { font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--gray-900); }
+
 .stats-section { padding: 56px 0; border-bottom: 1px solid var(--gray-200); }
 .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
 .stat-card { text-align: center; padding: 32px 24px; border-right: 1px solid var(--gray-200); }
@@ -124,10 +140,12 @@
 @media (max-width: 1024px) {
   .hero__inner { grid-template-columns: 1fr; }
   .hero__visual { display: none; }
+  .outcomes-grid { grid-template-columns: repeat(2,1fr); }
   .stats-grid { grid-template-columns: repeat(2,1fr); }
   .stat-card { border-right: none; border-bottom: 1px solid var(--gray-200); }
 }
 @media (max-width: 600px) {
+  .outcomes-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .cta-banner__inner { flex-direction: column; }
   .cta-banner__actions { width: 100%; }

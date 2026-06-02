@@ -8,16 +8,11 @@
 }
 
 .footer__logo {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 16px;
+  display: inline-flex; align-items: center;
+  margin-bottom: 16px; padding: 8px 10px;
+  background: #fff; border-radius: 8px;
 }
-.footer__logo-icon {
-  width: 40px; height: 40px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--blue), var(--orange));
-  color: #fff; font-weight: 900; font-size: 16px;
-  display: flex; align-items: center; justify-content: center;
-}
-.footer__logo strong { color: var(--orange); }
+.footer__logo-img { width: 154px; height: auto; }
 
 .footer__desc { font-size: 14px; line-height: 1.7; max-width: 280px; margin-bottom: 24px; }
 

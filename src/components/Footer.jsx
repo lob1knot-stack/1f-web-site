@@ -23,8 +23,11 @@ export default function Footer() {
         {/* Brand */}
         <div className="footer__brand">
           <Link to="/" className="footer__logo">
-            <span className="footer__logo-icon">1Ф</span>
-            <span>Первая<strong>Форма</strong></span>
+            <img
+              src={`${process.env.PUBLIC_URL}/logo2/1f_logo_color_black.png`}
+              alt="Первая Форма"
+              className="footer__logo-img"
+            />
           </Link>
           <p className="footer__desc">
             Российская платформа для автоматизации бизнес-процессов, управления задачами и командной работы.
@@ -44,16 +47,15 @@ export default function Footer() {
 
         {/* Solutions */}
         <div className="footer__col">
-          <h4 className="footer__heading">Возможности</h4>
-          {solutions.map(s => <span key={s} className="footer__link">{s}</span>)}
+         
         </div>
 
         {/* Contacts */}
         <div className="footer__col">
           <h4 className="footer__heading">Контакты</h4>
-          <a href="tel:+74951234567" className="footer__contact-item"><Phone size={16}/> +7 (495) 123-45-67</a>
+          <a href="tel:+74951234567" className="footer__contact-item"><Phone size={16}/> 44 640 11 11</a>
           <a href="mailto:info@1forma.ru" className="footer__contact-item"><Mail size={16}/> info@1forma.ru</a>
-          <span className="footer__contact-item"><MapPin size={16}/> Москва, ул. Льва Толстого, 16</span>
+  
           <Link to="/contact" className="btn btn-orange" style={{marginTop:16, fontSize:14, padding:'10px 22px'}}>
             Получить демо
           </Link>
@@ -63,7 +65,7 @@ export default function Footer() {
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
           <span>© {new Date().getFullYear()} ООО «Первая Форма». Все права защищены.</span>
-          <span>ИНН 7704123456 · ОГРН 1077746123456</span>
+      
         </div>
       </div>
     </footer>
